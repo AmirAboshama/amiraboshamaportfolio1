@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  background: #05060a;
+}
+
+body {
+  background: #05060a;
+  color: #f4f5fb;
+}
+
+::selection {
+  background: #f97316;
+  color: #05060a;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 30px 70px rgba(249, 115, 22, 0.22); }
+  50% { box-shadow: 0 30px 90px rgba(249, 115, 22, 0.4); }
+}
+.animate-glow-pulse {
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-pulse { animation: none; box-shadow: 0 30px 70px rgba(249, 115, 22, 0.3); }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+@layer components {
+  .wrap {
+    @apply max-w-wrap mx-auto px-8 relative z-10;
+  }
+
+  .btn-solid {
+    @apply inline-flex items-center gap-2 bg-accent text-[#05060a] font-bold text-[14.5px] px-6 py-3 rounded-full transition-all duration-300;
+    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.28);
+  }
+  .btn-solid:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(249, 115, 22, 0.42);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-line text-ink font-bold text-[14.5px] px-6 py-3 rounded-full transition-all duration-300;
+  }
+  .btn-ghost:hover {
+    @apply border-accent;
+    transform: translateY(-3px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-accent text-accent font-bold text-[13.5px] px-5 py-2.5 rounded-full transition-all duration-300;
+  }
+  .btn-outline:hover {
+    @apply bg-accent text-[#05060a];
+    transform: translateY(-2px);
+  }
+
+  .eyebrow-num {
+    @apply text-[12.5px] font-bold tracking-[0.08em] uppercase text-faint mb-3.5;
+  }
+  .eyebrow-num b {
+    @apply text-accent;
+  }
+
+  .h-big {
+    @apply text-[28px] md:text-[40px] font-extrabold tracking-tight mb-12 relative pb-4;
+  }
+  .h-big::after {
+    content: "";
+    @apply absolute left-0 bottom-0 w-14 h-[3px] bg-accent;
+  }
+  .h-big.center {
+    @apply text-center;
+  }
+  .h-big.center::after {
+    @apply left-1/2 -translate-x-1/2;
+  }
+
+  .pill-tag {
+    @apply text-[11.5px] font-bold px-3 py-1 rounded-full bg-accent-soft text-accent;
+  }
+
+  .tech-pill {
+    @apply text-[11.5px] px-2.5 py-1 rounded-full bg-surface-2 border border-line text-muted;
+  }
+
+  .impact-box {
+    @apply border-l-[3px] border-accent bg-surface rounded-r-[10px] px-4 py-3.5 text-[13.5px] text-[#cfd3e8] mb-4;
+  }
+  .impact-box b {
+    @apply block text-accent text-[11px] uppercase tracking-[0.06em] mb-1;
+  }
+
+  .browser-mock {
+    @apply rounded-xl overflow-hidden border border-line;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .browser-mock.flat {
+    @apply border-0 rounded-none shadow-none;
+  }
+  .browser-bar {
+    @apply flex gap-1.5 px-3.5 py-2.5 bg-surface-2;
+  }
+  .browser-bar span {
+    @apply w-2.5 h-2.5 rounded-full;
+    background: #3a3d4d;
+  }
+
+  .status-card {
+    @apply bg-surface border border-line rounded-2xl px-6 py-5 mb-4;
+  }
+  .status-card .lbl {
+    @apply text-[11px] font-bold tracking-[0.08em] text-accent uppercase mb-3;
+  }
+
+  .highlight-item {
+    @apply bg-surface border border-line rounded-[10px] px-4 py-3.5 text-[13px] font-semibold relative pl-[22px] transition-all duration-300;
+  }
+  .highlight-item:hover {
+    @apply border-accent/40;
+    transform: translateY(-3px);
+  }
+  .highlight-item::before {
+    content: "";
+    @apply absolute left-3.5 top-[18px] w-1.5 h-1.5 rounded-full bg-accent;
+  }
+}
